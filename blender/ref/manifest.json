@@ -1,0 +1,423 @@
+{
+  "version": 1,
+  "style": "Sa bàn mini (miniature diorama, tilt-shift): màu ấm, ánh sáng ban ngày ấm, đèn vàng ấm, chi tiết bo tròn nhẹ như mô hình nhựa/gỗ. Ảnh gốc: reference/00_anh_mau_goc.webp (bỏ qua nét vẽ tay đỏ).",
+  "units": "mét, tỉ lệ thật (làn xe rộng 3.5 m)",
+  "axes": "y lên trên; gốc tọa độ ở tâm gốc cây lớn trên mặt đường (y=0 là mặt đường); z dọc đường, +z hướng về phía người xem ảnh trước (01_truoc); +x là bên phải khi nhìn từ phía trước.",
+  "size_convention": "size_m = [rộng theo x, cao theo y, sâu theo z] khi vật thể ở hướng mặc định: mặt trước của vật thể quay về +z.",
+  "objects": [
+    {
+      "id": "power_tree",
+      "name_vi": "Cây năng lượng (tổng thể)",
+      "count": 1,
+      "size_m": [
+        12.0,
+        14.0,
+        12.0
+      ],
+      "materials": "Thân gỗ vàng óng, tán lá xanh, tấm pin xanh dương, túi nước trong suốt xanh phát sáng",
+      "animated": [
+        "đèn LED trên thân",
+        "nước chảy trong ống",
+        "túi nước gợn sóng/sáng nhịp",
+        "phun sương"
+      ],
+      "parts": [
+        {
+          "id": "power_tree_trunk",
+          "name_vi": "Thân cây (các thanh gỗ cong bó lại)",
+          "count": 1,
+          "size_m": [
+            3.4,
+            8.5,
+            3.4
+          ],
+          "materials": "Gỗ vàng mật ong bóng (#D9A441), đai đồng ở eo; khoảng 10–12 thanh gỗ cong tách ra ở gốc như rễ và loe ra ở đỉnh đỡ tán. Eo hẹp ~1.8 m ở độ cao 5 m; khe hở giữa các thanh để nhìn thấy túi nước bên trong.",
+          "animated": []
+        },
+        {
+          "id": "power_tree_led_strip",
+          "name_vi": "Dải đèn LED dọc các thanh gỗ",
+          "count": 12,
+          "size_m": [
+            0.05,
+            8.0,
+            0.05
+          ],
+          "materials": "Phát sáng vàng ấm (#FFD27A), chạy dọc mép mỗi thanh gỗ",
+          "animated": [
+            "đèn: sáng chạy dọc từ dưới lên khi có điện từ piezo/pin"
+          ]
+        },
+        {
+          "id": "power_tree_canopy",
+          "name_vi": "Tán lá",
+          "count": 1,
+          "size_m": [
+            12.0,
+            5.5,
+            12.0
+          ],
+          "materials": "Cụm lá xanh lá tươi (#5DA83A) dạng nhiều chùm lá to; đặt ở y = 8 → 13.5",
+          "animated": [
+            "lá đung đưa nhẹ (tuỳ chọn)"
+          ]
+        },
+        {
+          "id": "power_tree_solar_leaf",
+          "name_vi": "Tấm pin mặt trời hình lá",
+          "count": 12,
+          "size_m": [
+            1.8,
+            0.06,
+            1.0
+          ],
+          "materials": "Tế bào pin xanh dương đậm (#1E3C8C) có lưới gân lá bạc, viền xanh lá nhạt (#B7E07A); nghiêng 20–35° hướng lên trời, xếp vòng quanh mặt trên tán",
+          "animated": [
+            "ánh phản quang/ánh sáng nhẹ khi có nắng (tuỳ chọn)"
+          ]
+        },
+        {
+          "id": "power_tree_water_bag",
+          "name_vi": "Túi chứa nước trong thân",
+          "count": 2,
+          "size_m": [
+            0.9,
+            2.4,
+            0.9
+          ],
+          "materials": "Hình giọt nước thuôn hai đầu, vỏ trong suốt, nước xanh dương phát sáng (#2F8CFF emissive); buộc dây ở hai đầu; đặt hai bên ống chính x = ±0.55, tâm y = 4.2",
+          "animated": [
+            "nước: mực nước dâng/hạ",
+            "sáng nhịp xanh"
+          ]
+        },
+        {
+          "id": "power_tree_pipe",
+          "name_vi": "Ống dẫn nước đứng trong thân (có mũi tên lên/xuống)",
+          "count": 1,
+          "size_m": [
+            0.18,
+            9.5,
+            0.18
+          ],
+          "materials": "Ống trong suốt/xanh dương nhạt, mũi tên xanh sáng: mũi tên lên (nước bơm từ bể ngầm lên túi và vòi sương), mũi tên xuống (nước tràn xuống đài phun). Chạy từ y = -2.5 (bể ngầm) lên y = 9 (tán).",
+          "animated": [
+            "nước chảy: vệt sáng chạy lên trong ống, mũi tên nhấp nháy"
+          ]
+        },
+        {
+          "id": "power_tree_mist_nozzle",
+          "name_vi": "Vòi phun sương tưới cây",
+          "count": 6,
+          "size_m": [
+            0.12,
+            0.25,
+            0.12
+          ],
+          "materials": "Đầu vòi kim loại bạc nhỏ dưới mép tán, phun sương trắng mờ xuống bồn hoa dải phân cách",
+          "animated": [
+            "sương: hạt mịn phun ra theo chu kỳ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fountain_basin",
+      "name_vi": "Bể đài phun nước dưới gốc cây",
+      "count": 1,
+      "size_m": [
+        5.0,
+        0.7,
+        3.6
+      ],
+      "materials": "Thành đá xám nhạt lát viên (#BFC3C7), nước xanh dương phát sáng nhẹ; 3 vòi phun nhỏ + 1 dòng nước đổ từ ống của cây xuống",
+      "animated": [
+        "nước: mặt nước gợn",
+        "3 tia nước phun lên",
+        "dòng nước đổ từ ống"
+      ]
+    },
+    {
+      "id": "median_strip",
+      "name_vi": "Dải phân cách trồng cây (bó vỉa + cỏ + hoa)",
+      "count": 1,
+      "size_m": [
+        9.0,
+        0.35,
+        50.0
+      ],
+      "materials": "Bó vỉa đá xám nhạt có viền trắng, đất phủ cỏ xanh, khóm dương xỉ và hoa hồng/đỏ/cam; mũi dải phân cách bo tròn ở hai đầu",
+      "animated": []
+    },
+    {
+      "id": "underground_tank",
+      "name_vi": "Bể chứa nước ngầm",
+      "count": 1,
+      "size_m": [
+        6.0,
+        2.5,
+        8.0
+      ],
+      "materials": "Bê tông xám, mặt cắt thấy nước xanh bên trong; nằm dưới dải phân cách, đỉnh bể ở y = -1.0, đáy y = -3.5",
+      "animated": [
+        "nước: mực nước dâng khi mưa, hạ khi bơm"
+      ]
+    },
+    {
+      "id": "water_pump",
+      "name_vi": "Máy bơm nước trong bể ngầm",
+      "count": 1,
+      "size_m": [
+        0.8,
+        0.9,
+        0.8
+      ],
+      "materials": "Thân máy xanh lá/xanh dương sơn bóng, nắp kim loại; nối vào chân ống power_tree_pipe",
+      "animated": [
+        "bơm: rung nhẹ, đèn báo xanh khi chạy, kích hoạt dòng nước trong ống"
+      ]
+    },
+    {
+      "id": "storm_drain",
+      "name_vi": "Cống thu nước mưa (song chắn rác ở mép đường)",
+      "count": 8,
+      "size_m": [
+        0.5,
+        0.6,
+        1.0
+      ],
+      "materials": "Song chắn gang xám đen trên mặt đường sát bó vỉa, hố ga bê tông bên dưới",
+      "animated": [
+        "nước: dòng nước mưa chảy vào cống"
+      ]
+    },
+    {
+      "id": "drain_pipe",
+      "name_vi": "Ống ngầm dẫn nước từ cống về bể",
+      "count": 4,
+      "size_m": [
+        0.3,
+        0.3,
+        7.0
+      ],
+      "materials": "Ống nhựa PVC xám/xanh, chạy ngang dưới mặt đường ở y ≈ -1.2, dốc về bể ngầm",
+      "animated": [
+        "nước: vệt sáng chạy trong ống về bể"
+      ]
+    },
+    {
+      "id": "piezo_tile",
+      "name_vi": "Tấm gạch áp điện (piezo) dưới mặt đường",
+      "count": 48,
+      "size_m": [
+        1.0,
+        0.05,
+        1.0
+      ],
+      "materials": "Ô vuông xanh ngọc nhạt mờ (#7FE3E0) gắn chìm trong nhựa đường, viền xám, phát sáng nhẹ; mỗi làn có 2 cụm 2×3 ô",
+      "animated": [
+        "piezo: ô sáng lên khi bánh xe đi qua, xung điện chạy về cây"
+      ]
+    },
+    {
+      "id": "street_lamp",
+      "name_vi": "Đèn đường",
+      "count": 16,
+      "size_m": [
+        0.4,
+        6.0,
+        1.4
+      ],
+      "materials": "Cột xám đậm (#4A4E54), cần đèn cong ngắn, chụp đèn dẹt, ánh vàng ấm (#FFD48A)",
+      "animated": [
+        "đèn: bật/tắt, sáng ấm"
+      ]
+    },
+    {
+      "id": "road_segment",
+      "name_vi": "Đoạn đường 2 làn (một chiều)",
+      "count": 12,
+      "size_m": [
+        7.0,
+        0.05,
+        10.0
+      ],
+      "materials": "Nhựa đường xám đậm hơi bóng (#3C3F44), vạch đứt trắng giữa 2 làn, vạch liền trắng ở mép",
+      "animated": []
+    },
+    {
+      "id": "crosswalk",
+      "name_vi": "Vạch qua đường (vạch ngựa vằn)",
+      "count": 4,
+      "size_m": [
+        7.0,
+        0.02,
+        3.0
+      ],
+      "materials": "Vạch sơn trắng song song trên nhựa đường, mỗi vạch 0.5 m, cách 0.5 m",
+      "animated": []
+    },
+    {
+      "id": "sidewalk",
+      "name_vi": "Vỉa hè lát gạch (đoạn 10 m)",
+      "count": 12,
+      "size_m": [
+        4.0,
+        0.18,
+        10.0
+      ],
+      "materials": "Gạch block xám nhạt/kem (#D9D4CB) lát so le, bó vỉa xám; có hố trồng cây và chỗ đặt bồn hoa",
+      "animated": []
+    },
+    {
+      "id": "building_a",
+      "name_vi": "Tòa nhà A (có biển FPT, 3 tầng + sân thượng)",
+      "count": 1,
+      "size_m": [
+        14.0,
+        12.5,
+        11.0
+      ],
+      "materials": "Tường trắng, khung xám đậm, ốp gỗ dọc, kính lớn sáng đèn vàng bên trong, ban công kính tầng 2 có chậu cây, sân thượng có cây bụi; biển FPT ở tầng 1 mặt hướng ra đường",
+      "animated": [
+        "đèn cửa sổ sáng ấm"
+      ]
+    },
+    {
+      "id": "fpt_sign",
+      "name_vi": "Biển chữ FPT",
+      "count": 1,
+      "size_m": [
+        3.0,
+        1.2,
+        0.15
+      ],
+      "materials": "Ba ô nghiêng: chữ F trắng trên nền xanh dương (#1F5FB0), P trên nền cam (#F27A1A), T trên nền xanh lá (#3BA33B); viền trắng, hơi phát sáng",
+      "animated": [
+        "đèn biển sáng nhẹ (tuỳ chọn)"
+      ]
+    },
+    {
+      "id": "building_b",
+      "name_vi": "Tòa nhà B (2 tầng, ban công cây xanh)",
+      "count": 2,
+      "size_m": [
+        12.0,
+        8.5,
+        10.0
+      ],
+      "materials": "Tường trắng/xám nhạt, mái bằng, khung cửa xám đậm, cửa kính sáng vàng, ban công kính có cây nhỏ, lam gỗ",
+      "animated": [
+        "đèn cửa sổ sáng ấm"
+      ]
+    },
+    {
+      "id": "building_c",
+      "name_vi": "Tòa nhà C (3 tầng, ban công kính, vườn mái)",
+      "count": 3,
+      "size_m": [
+        12.0,
+        12.0,
+        10.0
+      ],
+      "materials": "Khối trắng xếp so le, mảng ốp xám than, lam gỗ, kính lớn sáng vàng, ban công kính có cây, vườn trên mái",
+      "animated": [
+        "đèn cửa sổ sáng ấm"
+      ]
+    },
+    {
+      "id": "roadside_tree",
+      "name_vi": "Cây xanh ven đường",
+      "count": 18,
+      "size_m": [
+        3.6,
+        5.5,
+        3.6
+      ],
+      "materials": "Thân nâu xám mảnh, tán xanh lá dạng cụm tròn xốp (kiểu cây mô hình), gốc có ô đất viền đá",
+      "animated": [
+        "lá đung đưa nhẹ (tuỳ chọn)"
+      ]
+    },
+    {
+      "id": "shrub_flower",
+      "name_vi": "Bồn hoa và cây bụi",
+      "count": 10,
+      "size_m": [
+        1.8,
+        0.9,
+        0.8
+      ],
+      "materials": "Bồn đá/bê tông xám nhạt chữ nhật, cây bụi xanh và hoa hồng, đỏ, cam, tím",
+      "animated": []
+    },
+    {
+      "id": "bench",
+      "name_vi": "Ghế băng",
+      "count": 6,
+      "size_m": [
+        1.6,
+        0.85,
+        0.65
+      ],
+      "materials": "Nan gỗ nâu cam, chân và tay vịn kim loại xám đậm",
+      "animated": []
+    },
+    {
+      "id": "car_sedan",
+      "name_vi": "Xe con sedan",
+      "count": 3,
+      "size_m": [
+        1.8,
+        1.45,
+        4.5
+      ],
+      "materials": "Sơn bóng; biến thể màu: trắng (#F2F2F2), cam (#F07A2A); kính tối, đèn pha trắng sáng, đèn hậu đỏ, biển số trắng",
+      "animated": [
+        "xe: chạy dọc làn, bánh quay, đèn pha sáng"
+      ]
+    },
+    {
+      "id": "car_hatchback",
+      "name_vi": "Xe con hatchback",
+      "count": 2,
+      "size_m": [
+        1.75,
+        1.5,
+        4.0
+      ],
+      "materials": "Sơn bóng; biến thể màu: đỏ (#D7262B), xanh dương nhạt (#5AA0D8)",
+      "animated": [
+        "xe: chạy dọc làn, bánh quay, đèn pha sáng"
+      ]
+    },
+    {
+      "id": "car_suv",
+      "name_vi": "Xe SUV nhỏ",
+      "count": 2,
+      "size_m": [
+        1.9,
+        1.7,
+        4.6
+      ],
+      "materials": "Sơn bóng; biến thể màu: trắng (#EDEDED), vàng (#F2C230)",
+      "animated": [
+        "xe: chạy dọc làn, bánh quay, đèn pha sáng"
+      ]
+    },
+    {
+      "id": "pedestrian",
+      "name_vi": "Người tí hon (người đi bộ, học sinh)",
+      "count": 10,
+      "size_m": [
+        0.5,
+        1.6,
+        0.3
+      ],
+      "materials": "Tượng người mô hình: áo phông màu (đỏ, trắng, xanh), quần short xanh dương/đen, có em đeo ba lô; da tông ấm",
+      "animated": [
+        "đi bộ (tuỳ chọn), đứng yên mặc định"
+      ]
+    }
+  ]
+}

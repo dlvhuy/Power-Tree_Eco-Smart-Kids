@@ -3,95 +3,93 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
-import { usePowerTreeState } from './hooks/usePowerTreeState';
-import { Header } from './components/Header';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
+import { X, Image as ImageIcon } from 'lucide-react';
+import { useCityEngine } from './city3d/useCityEngine';
+import { STAGES } from './city3d/process';
+import { useArduinoLink } from './hooks/useArduinoLink';
+import { toDashboardState } from './dashboardState';
+import { TopBar, type Tab } from './components/TopBar';
+import { ProcessBar } from './components/ProcessBar';
 import { PowerTreeModel } from './components/PowerTreeModel';
 import { MetricCards } from './components/MetricCards';
-import { InteractiveControls } from './components/InteractiveControls';
 import { StemGuideDrawer } from './components/StemGuideDrawer';
-import { Footer } from './components/Footer';
-import { X, Image as ImageIcon } from 'lucide-react';
+
+const CityScene3D = lazy(() => import('./city3d/CityScene3D').then((m) => ({ default: m.CityScene3D })));
+
+function isTyping(target: EventTarget | null) {
+  return target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
+}
+
+function isButton(target: EventTarget | null) {
+  return target instanceof HTMLElement && target.tagName === 'BUTTON';
+}
 
 export default function App() {
-  const { state, serialLogs, actions } = usePowerTreeState();
+  const engine = useCityEngine();
+  const { sim } = engine.snap;
+  const outputs = { led: sim.lampOn, pump: sim.pumpOn };
+  const link = useArduinoLink(outputs);
+  const [tab, setTab] = useState<Tab>('3d');
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
 
+  const { selectStage, toggleAuto } = engine;
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || isTyping(e.target)) return;
+      const n = Number(e.key);
+      if (n >= 1 && n <= STAGES.length) selectStage(STAGES[n - 1]);
+      else if (e.code === 'Space' && !isButton(e.target)) {
+        e.preventDefault();
+        toggleAuto();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selectStage, toggleAuto]);
+
+  const state = toDashboardState(engine.snap, link.serial);
+
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800">
-      {/* 1. Header (Top Bar 3-Zone Contract) */}
-      <Header
-        mode={state.mode}
-        onSetMode={(m) => actions.setMode(m)}
-        onOpenDrawer={() => setIsDrawerOpen(true)}
-      />
-
-      {/* 2. Main Dashboard Content Container */}
-      <main className="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
-        {/* Live Mode Notice Banner when active */}
-        {state.mode === 'live' && (
-          <div className="p-3.5 bg-amber-50 border border-amber-300 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-amber-950">
-            <div>
-              <strong className="font-bold block sm:inline">Chế độ LIVE kết nối phần cứng Arduino: </strong>
-              <span>
-                {state.serial.connected
-                  ? `Đang kết nối: ${state.serial.portName || 'Arduino USB'}. Dữ liệu trên Dashboard hiển thị theo thời gian thực.`
-                  : 'Chưa mở cổng Serial. Hãy nhấn nút "Kết nối Arduino" để liên kết với mô hình thật.'}
-              </span>
-            </div>
-            {!state.serial.connected ? (
-              <button
-                onClick={actions.connectSerial}
-                className="px-3.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-lg transition-colors cursor-pointer shrink-0"
-              >
-                Kết nối USB ngay
-              </button>
-            ) : (
-              <button
-                onClick={actions.disconnectSerial}
-                className="px-3 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-lg transition-colors cursor-pointer shrink-0"
-              >
-                Ngắt kết nối
-              </button>
-            )}
+    <div className="fixed inset-0 overflow-hidden bg-slate-100 text-slate-800">
+      {tab === '3d' ? (
+        <Suspense
+          fallback={<div className="absolute inset-0 flex items-center justify-center text-lg font-bold text-slate-600">Đang tải mô hình 3D...</div>}
+        >
+          <CityScene3D engine={engine} />
+        </Suspense>
+      ) : (
+        <main className="absolute inset-0 overflow-y-auto px-3 pb-24 pt-16 sm:px-6">
+          <div className="mx-auto max-w-5xl space-y-5">
+            <PowerTreeModel state={state} onOpenPhoto={() => setIsPhotoModalOpen(true)} />
+            <MetricCards state={state} />
           </div>
-        )}
+        </main>
+      )}
 
-        {/* 3. Central Stage: Large Interactive Power Tree SVG Model */}
-        <section aria-label="Mô hình cây POWER TREE">
-          <PowerTreeModel
-            state={state}
-            onCarTrigger={actions.triggerCarPass}
-            onOpenPhoto={() => setIsPhotoModalOpen(true)}
-          />
-        </section>
+      <TopBar
+        tab={tab}
+        onTab={setTab}
+        outputs={outputs}
+        battery={sim.battery}
+        serial={link.serial}
+        hardware={link.hardware}
+        onConnect={link.connect}
+        onDisconnect={link.disconnect}
+        onGuide={() => setIsDrawerOpen(true)}
+      />
+      {tab === 'diagram' && <ProcessBar engine={engine} />}
 
-        {/* 4. Three Core Mission Cards (Solar, Piezo, Water) + Storage Battery & LED */}
-        <section aria-label="Các thông số sứ mệnh xanh">
-          <MetricCards state={state} />
-        </section>
-
-        {/* 5. Interactive Simulation Controls (Sun, Car, Rain, Reset) */}
-        <section aria-label="Bảng điều khiển mô phỏng">
-          <InteractiveControls state={state} actions={actions} />
-        </section>
-      </main>
-
-      {/* 6. Footer */}
-      <Footer />
-
-      {/* 7. Slide-over Drawer for STEM Principles & Arduino Technical Setup */}
       <StemGuideDrawer
         isOpen={isDrawerOpen}
         onClose={() => setIsDrawerOpen(false)}
         state={state}
-        serialLogs={serialLogs}
-        onConnectSerial={actions.connectSerial}
-        onDisconnectSerial={actions.disconnectSerial}
+        serialLogs={link.logs}
+        onConnectSerial={link.connect}
+        onDisconnectSerial={link.disconnect}
       />
 
-      {/* 8. Quick Real Photo Modal */}
       {isPhotoModalOpen && (
         <div
           role="dialog"

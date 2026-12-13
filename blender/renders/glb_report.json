@@ -1,0 +1,102 @@
+{
+  "power_tree.glb": {
+    "triangles": 21328,
+    "bytes": 1142480
+  },
+  "fountain_basin.glb": {
+    "triangles": 984,
+    "bytes": 40640
+  },
+  "median_strip.glb": {
+    "triangles": 23758,
+    "bytes": 1806840
+  },
+  "underground_tank.glb": {
+    "triangles": 400,
+    "bytes": 22752
+  },
+  "water_pump.glb": {
+    "triangles": 332,
+    "bytes": 18508
+  },
+  "storm_drain.glb": {
+    "triangles": 212,
+    "bytes": 13732
+  },
+  "drain_pipe.glb": {
+    "triangles": 152,
+    "bytes": 9192
+  },
+  "piezo_tile.glb": {
+    "triangles": 50,
+    "bytes": 4436
+  },
+  "street_lamp.glb": {
+    "triangles": 302,
+    "bytes": 11272
+  },
+  "road_segment.glb": {
+    "triangles": 60,
+    "bytes": 4964
+  },
+  "crosswalk.glb": {
+    "triangles": 84,
+    "bytes": 5588
+  },
+  "sidewalk.glb": {
+    "triangles": 36,
+    "bytes": 7464
+  },
+  "building_a.glb": {
+    "triangles": 2140,
+    "bytes": 138020
+  },
+  "building_b.glb": {
+    "triangles": 1884,
+    "bytes": 124484
+  },
+  "building_c.glb": {
+    "triangles": 2496,
+    "bytes": 163164
+  },
+  "fpt_sign.glb": {
+    "triangles": 360,
+    "bytes": 22316
+  },
+  "roadside_tree.glb": {
+    "triangles": 344,
+    "bytes": 25420
+  },
+  "shrub_flower.glb": {
+    "triangles": 504,
+    "bytes": 43464
+  },
+  "bench.glb": {
+    "triangles": 156,
+    "bytes": 10292
+  },
+  "car_sedan.glb": {
+    "triangles": 844,
+    "bytes": 18440
+  },
+  "car_hatchback.glb": {
+    "triangles": 844,
+    "bytes": 18372
+  },
+  "car_suv.glb": {
+    "triangles": 868,
+    "bytes": 20036
+  },
+  "pedestrian.glb": {
+    "triangles": 484,
+    "bytes": 17844
+  },
+  "ground_base.glb": {
+    "triangles": 68,
+    "bytes": 5696
+  },
+  "city_full.glb": {
+    "triangles": 95346,
+    "bytes": 4284860
+  }
+}

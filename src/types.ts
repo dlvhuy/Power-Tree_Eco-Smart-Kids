@@ -5,6 +5,8 @@
 
 export type AppMode = 'demo' | 'live';
 
+export type Scenario = 'DAY' | 'NIGHT' | 'FLOOD' | 'DROUGHT';
+
 export type SolarStatus = 'generating' | 'idle' | 'no_data';
 export type PiezoStatus = 'signal' | 'idle' | 'no_data';
 export type ReservoirStatus = 'empty' | 'low' | 'high';
@@ -45,6 +47,7 @@ export interface SerialState {
 
 export interface PowerTreeFullState {
   mode: AppMode;
+  scenario: Scenario;
   isSunOn: boolean;
   isRaining: boolean;
   isCarMoving: boolean;

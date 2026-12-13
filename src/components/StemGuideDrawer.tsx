@@ -6,6 +6,7 @@
 import React, { useState } from 'react';
 import { X, Cpu, BookOpen, Usb, Copy, Check, Terminal, ShieldCheck, Sun, Zap, Droplets, Image as ImageIcon } from 'lucide-react';
 import { PowerTreeFullState } from '../types';
+import arduinoSampleCode from '../../arduino/power_tree/power_tree.ino?raw';
 
 interface StemGuideDrawerProps {
   isOpen: boolean;
@@ -28,86 +29,6 @@ export const StemGuideDrawer: React.FC<StemGuideDrawerProps> = ({
   const [copiedCode, setCopiedCode] = useState(false);
 
   if (!isOpen) return null;
-
-  const arduinoSampleCode = `/*
-  DỰ ÁN: POWER TREE - SMART DASHBOARD (STEM LỚP 3)
-  Bo mạch: Arduino Uno / Nano
-  Baudrate: 9600 baud
-*/
-
-// Chân cắm cảm biến & thiết bị
-const int PIN_PIEZO = 2;          // Cảm biến áp điện (Ngắt ngoài hoặc Digital)
-const int PIN_LOW_FLOAT = 4;      // Phao mức thấp (Bể ngầm)
-const int PIN_HIGH_FLOAT = 5;     // Phao mức cao (Bể ngầm)
-const int PIN_FULL_FLOAT = 6;     // Phao báo đầy (Thân cây)
-const int PIN_PUMP_RELAY = 8;     // Relay điều khiển máy bơm mini
-const int PIN_LED_STREET = 9;     // Đèn đường LED
-const int PIN_SOLAR_ANALOG = A0;  // Đo điện áp pin mặt trời
-
-// Biến trạng thái
-volatile long piezoCount = 0;
-bool isPumpOn = false;
-
-void setup() {
-  Serial.begin(9600);
-  pinMode(PIN_PIEZO, INPUT_PULLUP);
-  pinMode(PIN_LOW_FLOAT, INPUT_PULLUP);
-  pinMode(PIN_HIGH_FLOAT, INPUT_PULLUP);
-  pinMode(PIN_FULL_FLOAT, INPUT_PULLUP);
-  pinMode(PIN_PUMP_RELAY, OUTPUT);
-  pinMode(PIN_LED_STREET, OUTPUT);
-
-  digitalWrite(PIN_PUMP_RELAY, LOW); // Mặc định dừng bơm
-  digitalWrite(PIN_LED_STREET, HIGH); // Bật đèn đường
-}
-
-void loop() {
-  // 1. Đọc trạng thái các phao cảm biến (Active LOW khi đóng công tắc)
-  bool lowReached = (digitalRead(PIN_LOW_FLOAT) == LOW);
-  bool highReached = (digitalRead(PIN_HIGH_FLOAT) == LOW);
-  bool treeFull = (digitalRead(PIN_FULL_FLOAT) == LOW);
-
-  // 2. Logic điều khiển bơm 3 phao an toàn (Hysteresis)
-  if (highReached && !treeFull) {
-    isPumpOn = true; // Nước đạt phao cao -> BẬT BƠM
-  }
-  if (!lowReached || treeFull) {
-    isPumpOn = false; // Nước cạn dưới phao thấp HOẶC cây đầy -> DỪNG BƠM
-  }
-  digitalWrite(PIN_PUMP_RELAY, isPumpOn ? HIGH : LOW);
-
-  // 3. Đọc điện áp Solar
-  int solarRaw = analogRead(PIN_SOLAR_ANALOG);
-  float solarV = (solarRaw / 1023.0) * 5.0;
-  bool solarActive = (solarV > 1.5);
-
-  // 4. Đọc xung Piezo
-  if (digitalRead(PIN_PIEZO) == LOW) {
-    piezoCount++;
-    delay(50); // Chống dội
-  }
-
-  // 5. Gửi dữ liệu JSON lên Dashboard qua Serial 9600 baud
-  Serial.print("{\\"solar\\":");
-  Serial.print(solarActive ? 1 : 0);
-  Serial.print(",\\"solarV\\":");
-  Serial.print(solarV, 1);
-  Serial.print(",\\"piezoHits\\":");
-  Serial.print(piezoCount);
-  Serial.print(",\\"lowFloat\\":");
-  Serial.print(lowReached ? 1 : 0);
-  Serial.print(",\\"highFloat\\":");
-  Serial.print(highReached ? 1 : 0);
-  Serial.print(",\\"fullFloat\\":");
-  Serial.print(treeFull ? 1 : 0);
-  Serial.print(",\\"pump\\":");
-  Serial.print(isPumpOn ? 1 : 0);
-  Serial.print(",\\"battery\\":\\\"");
-  Serial.print(solarActive ? "CHARGING" : "DISCHARGING");
-  Serial.print("\\",\\"led\\":1}\\n");
-
-  delay(400); // Tần suất gửi 2.5 lần/giây
-}`;
 
   const handleCopyCode = () => {
     navigator.clipboard.writeText(arduinoSampleCode);
@@ -229,12 +150,12 @@ void loop() {
                   <span>3. Quản lý nước mưa thông minh (WATER)</span>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Nước mưa chảy qua rãnh thoát nước mặt đường vào bể thu gom ngầm. Hệ thống 3 công tắc phao bảo vệ tự động hóa hoàn toàn:
+                  Nước mưa chảy qua rãnh thoát nước mặt đường vào bể thu gom ngầm. Trang web tính mực nước và ra lệnh cho Arduino bật/tắt máy bơm:
                 </p>
                 <ul className="text-xs text-slate-600 space-y-1 list-disc pl-4 mt-1">
-                  <li><strong>Phao mức cao (Bể ngầm):</strong> Khi nước ngập đến phao cao, Arduino tự động bật máy bơm đưa nước lên thân cây.</li>
-                  <li><strong>Phao mức thấp (Bể ngầm):</strong> Khi nước cạn xuống phao thấp, máy bơm tự động tắt để <em>tránh chạy khô cháy bơm</em>.</li>
-                  <li><strong>Phao báo đầy (Thân cây):</strong> Khi túi chứa trong bình nhựa đầy, máy bơm tự động ngắt để <em>chống tràn nước</em>.</li>
+                  <li><strong>Mưa lũ:</strong> Bể ngầm đầy 70% thì bơm chạy, đưa nước lên túi chứa trong thân cây để <em>đường bớt ngập</em>; túi đầy thì bơm dừng.</li>
+                  <li><strong>Hạn hán:</strong> Bơm nghỉ. Nước trong túi thân cây tự chảy ra vòi phun sương để <em>tưới cây bằng nước đã trữ</em>.</li>
+                  <li><strong>Sáng và Tối:</strong> Bơm nghỉ. Ban đêm đèn đường bật bằng điện trong pin.</li>
                   <li>Nước sạch giữ trong túi thân cây sẵn sàng dùng tưới cây xanh sau bão!</li>
                 </ul>
               </div>
@@ -254,9 +175,6 @@ void loop() {
                     <li><strong>Piezo → Mạch thu năng lượng → Pin lưu trữ:</strong> Xung điện từ tấm áp điện khi xe chạy qua được dẫn tới mạch thu gom năng lượng (hướng nghiên cứu thu hồi năng lượng cơ học bổ trợ).</li>
                     <li><strong>Pin lưu trữ → Đèn LED:</strong> Cụm pin lưu trữ chung trực tiếp cấp điện cho hệ thống đèn đường chiếu sáng đô thị ban đêm.</li>
                   </ul>
-                  <p className="text-[11px] text-slate-500 italic mt-1">
-                    * Trong chế độ thực tế (Live Mode), trạng thái sạc pin chỉ hiển thị khi có tín hiệu xác nhận từ mạch đo của Arduino, tuyệt đối không hiển thị chỉ số giả định.
-                  </p>
                 </div>
               </div>
             </div>
